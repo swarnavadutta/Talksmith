@@ -64,9 +64,13 @@ cd talksmith
 Create a `.env` file in the root directory:
 
 ```env
-OPENAI_API_KEY=your_openai_api_key_here
-MODEL_NAME=gpt-5-nano-2025-08-07
+OPENAI_API_KEY=<your_openai_api_key_here>
+MODEL_NAME=gpt-5-nano
 TEMPERATURE=1.0
+
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=<your langchain api key>
+LANGCHAIN_PROJECT=Talksmith
 ```
 
 ### 3. Install Dependencies

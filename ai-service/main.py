@@ -37,6 +37,14 @@ from sentence_transformers import CrossEncoder
 # Load environment variables
 load_dotenv()
 
+# Configure LangChain tracing if enabled
+if os.getenv("LANGCHAIN_TRACING_V2") == "true":
+    os.environ["LANGCHAIN_TRACING_V2"] = "true"
+    if os.getenv("LANGCHAIN_API_KEY"):
+        os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGCHAIN_API_KEY")
+    if os.getenv("LANGCHAIN_PROJECT"):
+        os.environ["LANGCHAIN_PROJECT"] = os.getenv("LANGCHAIN_PROJECT")
+
 # Configure logging for production
 logging.basicConfig(
     level=logging.INFO,
